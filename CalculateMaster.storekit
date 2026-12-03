@@ -1,0 +1,68 @@
+{
+  "identifier" : "5E2A7C10",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "30",
+      "familyShareable" : false,
+      "internalID" : "6740000001",
+      "localizations" : [
+        {
+          "description" : "請開發者喝一杯咖啡",
+          "displayName" : "一杯咖啡",
+          "locale" : "zh_TW"
+        }
+      ],
+      "productID" : "com.inow.calculate.tip.small",
+      "referenceName" : "Tip Small",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "90",
+      "familyShareable" : false,
+      "internalID" : "6740000002",
+      "localizations" : [
+        {
+          "description" : "請開發者吃一塊蛋糕",
+          "displayName" : "一塊蛋糕",
+          "locale" : "zh_TW"
+        }
+      ],
+      "productID" : "com.inow.calculate.tip.medium",
+      "referenceName" : "Tip Medium",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "170",
+      "familyShareable" : false,
+      "internalID" : "6740000003",
+      "localizations" : [
+        {
+          "description" : "請開發者吃一頓飯",
+          "displayName" : "一頓午餐",
+          "locale" : "zh_TW"
+        }
+      ],
+      "productID" : "com.inow.calculate.tip.large",
+      "referenceName" : "Tip Large",
+      "type" : "Consumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "zh_TW",
+    "_storefront" : "TWN",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

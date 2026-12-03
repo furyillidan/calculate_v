@@ -9,7 +9,7 @@
 //
 //  新版：
 //    - 每個商品記「價格、每件份量、單位、件數」。
-//    - 自動換算成同一個基準（每 100 g、每 100 ml、每個），再比出最便宜的。
+//    - 自動換算成同一個基準（每 100 g、每 100 ml、每個），再標出最便宜的（順序維持輸入順序）。
 //    - 重量和容量不能互相比，所以分開比較。
 //
 
@@ -27,6 +27,15 @@ enum MeasureUnit: String, CaseIterable, Identifiable {
     case piece = "個"
 
     var id: Self { self }
+
+    /// 畫面上顯示的單位。g、kg、ml、L 各國通用，只有「個」要翻譯（英文是 pcs）。
+    ///
+    /// 📘 rawValue 是程式內部用的固定值，不要直接拿來顯示；要翻譯的字用 String(localized:)，
+    ///    系統會依手機語言到 Localizable.xcstrings 找對應的翻譯。
+    ///    UIKit 時代的寫法是 NSLocalizedString("個", comment: "")，意思一樣。
+    var symbol: String {
+        self == .piece ? String(localized: "個") : rawValue
+    }
 
     var kind: MeasureKind {
         switch self {
@@ -59,9 +68,9 @@ enum MeasureKind: CaseIterable {
 
     var basisLabel: String {
         switch self {
-        case .weight: "每 100 g"
-        case .volume: "每 100 ml"
-        case .count: "每個"
+        case .weight: String(localized: "每 100 g")
+        case .volume: String(localized: "每 100 ml")
+        case .count: String(localized: "每個")
         }
     }
 }
@@ -107,7 +116,11 @@ struct ComparisonEntry: Identifiable {
 }
 
 enum PriceComparison {
-    /// 把所有填好的商品排成比較結果：同種類放在一起，各自由便宜排到貴。
+    /// 把所有填好的商品變成比較結果，**順序跟輸入的一樣**（商品 A、B、C…）。
+    ///
+    /// 📘 一開始是「由便宜排到貴」，但實際用起來，結果一直換位置，很容易對錯商品。
+    ///    所以順序固定照輸入的，最便宜的改用皇冠、綠底標出來。
+    ///    重量、容量、個數還是各自比（每一列只跟同種類的最便宜比）。
     static func entries(for products: [Product]) -> [ComparisonEntry] {
         // 📘 先算好名字（沒填就叫「商品 A、B、C…」），再過濾掉還沒填完的。
         let named = products.enumerated().compactMap { index, product -> (Product, String, Double)? in
@@ -115,22 +128,22 @@ enum PriceComparison {
             return (product, displayName(for: product, at: index), price)
         }
 
-        return MeasureKind.allCases.flatMap { kind -> [ComparisonEntry] in
-            let group = named.filter { $0.0.unit.kind == kind }
-            guard let cheapest = group.map(\.2).min() else { return [] }
+        // 📘 Dictionary(grouping:by:)：依種類分組，再算出每一組最便宜的單價。
+        //    結果像 [.weight: 50, .volume: 12]。
+        let cheapestByKind = Dictionary(grouping: named) { $0.0.unit.kind }
+            .compactMapValues { group in group.map(\.2).min() }
 
-            return group
-                .sorted { $0.2 < $1.2 }
-                .map { product, name, price in
-                    let percent = cheapest > 0 ? (price / cheapest - 1) * 100 : 0
-                    return ComparisonEntry(
-                        id: product.id,
-                        displayName: name,
-                        kind: kind,
-                        unitPrice: price,
-                        percentMoreThanCheapest: percent
-                    )
-                }
+        return named.compactMap { product, name, price in
+            let kind = product.unit.kind
+            guard let cheapest = cheapestByKind[kind] else { return nil }
+            let percent = cheapest > 0 ? (price / cheapest - 1) * 100 : 0
+            return ComparisonEntry(
+                id: product.id,
+                displayName: name,
+                kind: kind,
+                unitPrice: price,
+                percentMoreThanCheapest: percent
+            )
         }
     }
 
@@ -139,6 +152,6 @@ enum PriceComparison {
         if !trimmed.isEmpty { return trimmed }
         // 0 → A、1 → B…
         let letter = Character(UnicodeScalar(UInt8(65 + index % 26)))
-        return "商品 \(letter)"
+        return String(localized: "商品 \(String(letter))")
     }
 }

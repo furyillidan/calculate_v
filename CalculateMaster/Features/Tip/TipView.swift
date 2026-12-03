@@ -18,9 +18,9 @@ struct TipView: View {
     // 📘 @State：這個畫面自己的資料。
     //    UIKit 要「改資料 → 再手動去改 label.text」；
     //    SwiftUI 只要改 @State，用到它的畫面就會自動重畫。這就是不需要「計算」按鈕的原因。
-    @State private var items: [TipItem] = [TipItem()]
-    @State private var tipPercent = 10
-    @State private var people = 1
+    @State private var items: [TipItem] = ScreenshotDemo.tipItems ?? [TipItem()]
+    @State private var tipPercent = ScreenshotDemo.isOn ? 15 : 10
+    @State private var people = ScreenshotDemo.isOn ? 4 : 1
 
     // 📘 @FocusState：哪個輸入框正在打字，等於 UIKit 的 becomeFirstResponder / resignFirstResponder。
     //    設成 false 就會收起鍵盤（取代舊版的 self.view.endEditing(true)）。
@@ -42,6 +42,7 @@ struct TipView: View {
                 tipSection
                 resultSection
             }
+            .appBackground()
             .navigationTitle("算小費")
             // 📘 往下滑就收鍵盤，不用自己寫 touchesBegan。
             .scrollDismissesKeyboard(.interactively)

@@ -21,9 +21,19 @@ import SwiftUI
 
 @main
 struct CalculateMasterApp: App {
+    /// 使用者在「設定」選的外觀。
+    @AppStorage("appearance") private var appearance: Appearance = .system
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                // 📘 .preferredColorScheme 放在最外層，整個 App（含所有分頁）一起換。
+                //    UIKit 要設 window.overrideUserInterfaceStyle = .dark。
+                .preferredColorScheme(appearance.colorScheme)
+                // 📘 App 一打開就開始處理「之前沒收尾的購買」，整個 App 執行期間都在聽。
+                .task {
+                    await TipJar.finishPendingTransactions()
+                }
         }
     }
 }

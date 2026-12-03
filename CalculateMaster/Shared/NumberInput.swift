@@ -30,4 +30,18 @@ extension Double {
     var displayString: String {
         formatted(.number.precision(.fractionLength(0...2)))
     }
+
+    /// 填回輸入框用：不加千分位，小數點固定是「.」。例如 2000 → 「2000」。
+    ///
+    /// 📘 為什麼不能直接用 displayString？它會變成「2,000」，
+    ///    而 NumberInput.parse 會把「,」當成小數點（有些地區這樣寫），讀回來就變成 2。
+    ///    「給人看的格式」和「要再讀回來的格式」要分開。
+    var inputString: String {
+        formatted(
+            .number
+                .precision(.fractionLength(0...2))
+                .grouping(.never)
+                .locale(Locale(identifier: "en_US_POSIX"))
+        )
+    }
 }

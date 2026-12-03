@@ -5,11 +5,13 @@
 //  📘 教學：上網抓匯率 + 存在手機裡，對應舊版 support/NetService.swift。
 //
 //  舊版：
+//    - 資料來源 RTER.info。
 //    - CocoaPods 裝 Alamofire，NetService 包一層 SessionManager。
 //    - 用 callback（閉包）回傳結果：NetService.shared.getRterData { response in … }
 //    - 沒有快取：沒網路就跳「網路連線有問題」，什麼都不能算。
 //
 //  新版：
+//    - 資料來源改成 ExchangeRate-API（條款清楚，見下方 endpoint 的說明）。
 //    - 系統內建的 URLSession 就夠了，不需要任何第三方套件。
 //    - async/await：程式碼由上往下讀，就是執行的順序，不用一層包一層的 callback。
 //    - 每次抓到就存一份 JSON 到手機，下次沒網路時拿出來用。
@@ -18,8 +20,16 @@
 import Foundation
 
 enum RateService {
-    /// 跟舊版同一個資料來源：RTER.info 的即時匯率（以美元為基準）。
-    static let endpoint = URL(string: "https://tw.rter.info/capi.php")!
+    /// 資料來源：ExchangeRate-API 的免費版（不用註冊、不用 API Key，以美元為基準，一天更新一次）。
+    ///
+    /// 📘 為什麼不用舊版的 RTER.info？它沒有公開的使用條款，不確定能不能用在上架的 App。
+    ///    ExchangeRate-API 的文件寫明可以用在 App 裡（含商業用途），條件是畫面上要標示來源
+    ///    「Rates By Exchange Rate API」並連到它的網站 → 標示寫在 CurrencyView 的頁尾。
+    ///    文件：https://www.exchangerate-api.com/docs/free
+    static let endpoint = URL(string: "https://open.er-api.com/v6/latest/USD")!
+
+    /// 標示來源用的網址。
+    static let attributionURL = URL(string: "https://www.exchangerate-api.com")!
 
     /// 📘 `async throws`：這個函式要等網路（async），而且可能失敗（throws）。
     ///    呼叫的地方寫 `try await RateService.fetchLatest()`，
@@ -35,30 +45,46 @@ enum RateService {
         return try parse(data, fetchedAt: .now)
     }
 
-    /// 把 RTER 的 JSON 轉成 ExchangeRates。
+    /// 把 ExchangeRate-API 的 JSON 轉成 ExchangeRates。
     ///
-    /// RTER 回傳的格式長這樣：
-    ///   { "USDTWD": { "Exrate": 31.5, "UTC": "2026-12-03 06:00:03" }, "USDJPY": { … }, … }
+    /// 回傳的格式長這樣（只列出用得到的欄位）：
+    ///   { "result": "success",
+    ///     "time_last_update_unix": 1796256151,
+    ///     "base_code": "USD",
+    ///     "rates": { "USD": 1, "TWD": 32.96, "JPY": 160.6, … } }
+    ///
+    /// 📘 換來源只改了這個函式：它的格式剛好也是「1 美元換多少」，
+    ///    所以 ExchangeRates、換算公式、畫面全都不用動。這就是把「抓資料」和「用資料」分開寫的好處。
     static func parse(_ data: Data, fetchedAt: Date) throws -> ExchangeRates {
         // 📘 只在這個函式裡用到的型別，可以直接寫在函式裡面。
-        //    CodingKeys 把 JSON 的 "Exrate" 對應到 Swift 習慣的小寫 `rate`，
-        //    舊版 RterData 為了對上 JSON 只好把屬性取名叫 `Exrate`、`UTC`。
-        struct Entry: Decodable {
-            let rate: Double?
-            enum CodingKeys: String, CodingKey { case rate = "Exrate" }
-        }
+        //    CodingKeys 把 JSON 的蛇形命名（time_last_update_unix）對應到 Swift 習慣的駝峰命名。
+        struct Response: Decodable {
+            let result: String
+            let baseCode: String
+            let lastUpdate: TimeInterval
+            let rates: [String: Double]
 
-        let raw = try JSONDecoder().decode([String: Entry].self, from: data)
-
-        var perUSD: [String: Double] = ["USD": 1]
-        for (key, entry) in raw where key.hasPrefix("USD") && key.count == 6 {
-            if let rate = entry.rate, rate > 0 {
-                perUSD[String(key.dropFirst(3))] = rate   // "USDTWD" → "TWD"
+            enum CodingKeys: String, CodingKey {
+                case result, rates
+                case baseCode = "base_code"
+                case lastUpdate = "time_last_update_unix"
             }
         }
 
+        let response = try JSONDecoder().decode(Response.self, from: data)
+        guard response.result == "success", response.baseCode == "USD" else {
+            throw URLError(.cannotParseResponse)
+        }
+
+        var perUSD = response.rates.filter { $0.value > 0 }
+        perUSD["USD"] = 1
         guard perUSD.count > 1 else { throw URLError(.cannotParseResponse) }
-        return ExchangeRates(perUSD: perUSD, fetchedAt: fetchedAt)
+
+        return ExchangeRates(
+            perUSD: perUSD,
+            fetchedAt: fetchedAt,
+            sourceUpdatedAt: Date(timeIntervalSince1970: response.lastUpdate)
+        )
     }
 }
 

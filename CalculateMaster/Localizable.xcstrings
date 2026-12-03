@@ -1,0 +1,887 @@
+{
+  "sourceLanguage": "zh-Hant",
+  "strings": {
+    "%@ %@": {
+      "shouldTranslate": false
+    },
+    "%lld%%": {
+      "shouldTranslate": false
+    },
+    "0": {
+      "shouldTranslate": false
+    },
+    "1 %@": {
+      "shouldTranslate": false
+    },
+    "ExchangeRate-API": {
+      "shouldTranslate": false
+    },
+    "Rates By Exchange Rate API": {
+      "shouldTranslate": false
+    },
+    "calculate master 沒有廣告、不收集資料，所有功能都免費。如果它幫你省到錢，歡迎請開發者吃點東西 🍰": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "calculate master has no ads, collects no data, and every feature is free. If it saved you some money, feel free to buy the developer a treat 🍰"
+          }
+        }
+      }
+    },
+    "× %lld": {
+      "shouldTranslate": false
+    },
+    "不客氣": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You’re welcome"
+          }
+        }
+      }
+    },
+    "不對的話，點下面的文字重新指定。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not right? Tap a line below to reassign it."
+          }
+        }
+      }
+    },
+    "件數 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pack of %lld"
+          }
+        }
+      }
+    },
+    "份量": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size"
+          }
+        }
+      }
+    },
+    "份量／件數": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size / Pack count"
+          }
+        }
+      }
+    },
+    "你的打賞會讓這個 App 繼續更新下去。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your tip keeps this app going."
+          }
+        }
+      }
+    },
+    "例如一組 %lld 瓶，每瓶的份量填在上面。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For a pack of %lld, enter the size of one item above."
+          }
+        }
+      }
+    },
+    "個": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pcs"
+          }
+        }
+      }
+    },
+    "價格": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Price"
+          }
+        }
+      }
+    },
+    "再試一次": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try Again"
+          }
+        }
+      }
+    },
+    "分攤人數 %lld 人": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Split between %lld"
+          }
+        }
+      }
+    },
+    "刪除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "刷卡": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Card Payment"
+          }
+        }
+      }
+    },
+    "刷卡約扣": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Card Charge (approx.)"
+          }
+        }
+      }
+    },
+    "加上海外刷卡手續費": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Foreign Transaction Fee"
+          }
+        }
+      }
+    },
+    "匯率": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exchange Rate"
+          }
+        }
+      }
+    },
+    "匯率每天更新一次，僅供參考，實際金額以銀行或店家為準。往下拉可以重新整理。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rates update once a day and are for reference only. The final amount depends on your bank or the merchant. Pull down to refresh."
+          }
+        }
+      }
+    },
+    "匯率資料": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exchange Rates"
+          }
+        }
+      }
+    },
+    "取消": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "台灣的信用卡在國外刷卡，通常會多收約 1.5% 手續費（國際組織 1% ＋ 發卡銀行 0.5%），實際依你的卡片為準。結帳時建議選「當地貨幣」付款，選台幣（DCC）通常會被多收一筆。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Many cards charge a foreign transaction fee of about 1–3% abroad. Check your card’s terms. At checkout, choose to pay in the local currency: paying in your home currency (DCC) usually costs extra."
+          }
+        }
+      }
+    },
+    "名稱": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "名稱＋份量（同一行）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name + Size (same line)"
+          }
+        }
+      }
+    },
+    "名稱，或貼上商品名稱": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name, or paste a product title"
+          }
+        }
+      }
+    },
+    "商品 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Product %@"
+          }
+        }
+      }
+    },
+    "商品名稱": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Product Name"
+          }
+        }
+      }
+    },
+    "單位": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unit"
+          }
+        }
+      }
+    },
+    "在下面輸入價格和份量，這裡會換算成同樣的單位，找出最划算的。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter prices and sizes below. They are converted to the same unit to find the best deal."
+          }
+        }
+      }
+    },
+    "外觀": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appearance"
+          }
+        }
+      }
+    },
+    "套用": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply"
+          }
+        }
+      }
+    },
+    "完成": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "對調": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swap"
+          }
+        }
+      }
+    },
+    "小計": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subtotal"
+          }
+        }
+      }
+    },
+    "小費": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tip"
+          }
+        }
+      }
+    },
+    "小費 %lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tip %lld%%"
+          }
+        }
+      }
+    },
+    "小費（%lld%%）": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tip (%lld%%)"
+          }
+        }
+      }
+    },
+    "常用比例": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Common Rates"
+          }
+        }
+      }
+    },
+    "幣別": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Currency"
+          }
+        }
+      }
+    },
+    "從購物網站拷貝商品名稱，貼到名稱欄位，或按右邊的掃描（價格標籤、網購截圖），份量和件數會自動填好。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy a product title from a shopping site and paste it into the name field, or tap Scan on the right (price tag or shopping screenshot). The size and pack count are filled in for you."
+          }
+        }
+      }
+    },
+    "手續費 %@%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fee %@%%"
+          }
+        }
+      }
+    },
+    "打賞完全自願，不會解鎖任何功能。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tips are completely optional and don’t unlock any features."
+          }
+        }
+      }
+    },
+    "拍價格標籤": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photograph a Price Tag"
+          }
+        }
+      }
+    },
+    "掃描": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan"
+          }
+        }
+      }
+    },
+    "掃描結果": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan Result"
+          }
+        }
+      }
+    },
+    "換一張清楚一點的照片，或讓文字在畫面中大一點再試試。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try a clearer photo, or make the text larger in the frame."
+          }
+        }
+      }
+    },
+    "換算": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Convert"
+          }
+        }
+      }
+    },
+    "新增商品": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Product"
+          }
+        }
+      }
+    },
+    "新增項目": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Item"
+          }
+        }
+      }
+    },
+    "最划算": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best Deal"
+          }
+        }
+      }
+    },
+    "會填入": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Will Fill In"
+          }
+        }
+      }
+    },
+    "查不到匯率": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Exchange Rates"
+          }
+        }
+      }
+    },
+    "正在取得最新匯率…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getting latest rates…"
+          }
+        }
+      }
+    },
+    "正在讀取文字…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading text…"
+          }
+        }
+      }
+    },
+    "每 100 g": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "per 100 g"
+          }
+        }
+      }
+    },
+    "每 100 ml": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "per 100 ml"
+          }
+        }
+      }
+    },
+    "每人": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per Person"
+          }
+        }
+      }
+    },
+    "每件份量": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size per Item"
+          }
+        }
+      }
+    },
+    "每個": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "per piece"
+          }
+        }
+      }
+    },
+    "比較結果": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparison"
+          }
+        }
+      }
+    },
+    "沒有讀到文字": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Text Found"
+          }
+        }
+      }
+    },
+    "沒有連上網路，正在使用上次查到的匯率。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You’re offline. Using the last downloaded rates."
+          }
+        }
+      }
+    },
+    "消費項目": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Items"
+          }
+        }
+      }
+    },
+    "深色": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark"
+          }
+        }
+      }
+    },
+    "淺色": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light"
+          }
+        }
+      }
+    },
+    "清除": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear"
+          }
+        }
+      }
+    },
+    "版本": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        }
+      }
+    },
+    "目前連不上 App Store，晚點再試試。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can’t reach the App Store right now. Please try again later."
+          }
+        }
+      }
+    },
+    "第一次使用需要連上網路下載匯率，之後沒有網路也能用上次的匯率換算。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The first time, you need an internet connection to download rates. After that, the last rates work offline."
+          }
+        }
+      }
+    },
+    "算匯率": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Currency"
+          }
+        }
+      }
+    },
+    "算均價": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unit Price"
+          }
+        }
+      }
+    },
+    "算小費": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tip"
+          }
+        }
+      }
+    },
+    "結果": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Result"
+          }
+        }
+      }
+    },
+    "總計": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total"
+          }
+        }
+      }
+    },
+    "設定": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "請開發者吃點東西": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy the Developer a Treat"
+          }
+        }
+      }
+    },
+    "謝謝你的支持！": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thank You for Your Support!"
+          }
+        }
+      }
+    },
+    "讀到的文字": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recognized Text"
+          }
+        }
+      }
+    },
+    "貴 %@%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%@%%"
+          }
+        }
+      }
+    },
+    "資料時間": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updated"
+          }
+        }
+      }
+    },
+    "跟隨系統": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        }
+      }
+    },
+    "輸入單價和數量，往左滑可以刪除項目。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the price and quantity. Swipe left to delete an item."
+          }
+        }
+      }
+    },
+    "這一行是…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This line is…"
+          }
+        }
+      }
+    },
+    "選網購截圖": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a Shopping Screenshot"
+          }
+        }
+      }
+    },
+    "重量、容量、個數不能互相比較，所以分開排名。": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weight, volume and piece count can’t be compared with each other, so they are ranked separately."
+          }
+        }
+      }
+    },
+    "金額": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amount"
+          }
+        }
+      }
+    },
+    "關於": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

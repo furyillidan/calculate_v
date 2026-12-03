@@ -42,9 +42,10 @@ final class CurrencyStore {
         status == .failed && rates != nil
     }
 
-    /// 切到這一頁時呼叫：10 分鐘內更新過就不再抓，避免每次切分頁都上網。
+    /// 切到這一頁時呼叫：1 小時內查過就不再查，避免每次切分頁都上網。
+    /// （資料來源一天才更新一次，免費版也有請求次數限制，查太勤沒有意義。）
     func refreshIfNeeded() async {
-        if let rates, Date.now.timeIntervalSince(rates.fetchedAt) < 10 * 60 {
+        if let rates, Date.now.timeIntervalSince(rates.fetchedAt) < 60 * 60 {
             return
         }
         await refresh()

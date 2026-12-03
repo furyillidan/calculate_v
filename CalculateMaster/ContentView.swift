@@ -24,22 +24,35 @@
 import SwiftUI
 
 struct ContentView: View {
+    /// 目前在哪個分頁。📘 TabView(selection:) ≈ tabBarController.selectedIndex，每個分頁用 .tag 標號碼。
+    @State private var selectedTab = ScreenshotDemo.tab
+
     var body: some View {
-        TabView {
+        TabView(selection: $selectedTab) {
             AverageView()
                 .tabItem {
                     Label("算均價", systemImage: "scalemass")
                 }
+                .tag(0)
 
             TipView()
                 .tabItem {
                     Label("算小費", systemImage: "fork.knife")
                 }
+                .tag(1)
 
             CurrencyView()
                 .tabItem {
                     Label("算匯率", systemImage: "dollarsign.arrow.circlepath")
                 }
+                .tag(2)
+
+            // 📘 第四個分頁：外觀設定、自願打賞（取代舊版的廣告 bar）、關於。
+            SettingsView()
+                .tabItem {
+                    Label("設定", systemImage: "gearshape")
+                }
+                .tag(3)
         }
     }
 }

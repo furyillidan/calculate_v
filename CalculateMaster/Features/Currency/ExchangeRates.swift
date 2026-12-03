@@ -11,15 +11,26 @@
 
 import Foundation
 
-/// 一份匯率表：每 1 美元可以換多少該幣別（RTER 的資料以美元為基準）。
+/// 一份匯率表：每 1 美元可以換多少該幣別（資料來源以美元為基準）。
 ///
 /// 📘 Codable：可以直接轉成 JSON 存檔、再讀回來，離線快取就靠它。
 ///    Sendable：Swift 6 的並行檢查要求「在不同執行緒之間傳遞的資料」是安全的；
 ///    只有 let/var 基本型別的 struct 本來就安全，標上去讓編譯器幫忙檢查。
 struct ExchangeRates: Codable, Sendable {
     var perUSD: [String: Double]
-    /// App 查到這份匯率的時間（顯示「更新於…」用）。
+    /// App 上網查到這份匯率的時間（用來判斷要不要再查一次）。
     var fetchedAt: Date
+    /// 資料來源更新這份匯率的時間（顯示在畫面上）。
+    ///
+    /// 📘 為什麼是 Optional（`Date?`）？手機裡可能存著舊版（RTER 時期）的快取，那份 JSON 沒有這個欄位。
+    ///    Codable 遇到「非 Optional 但 JSON 裡沒有」的欄位會解碼失敗，整份快取就讀不出來；
+    ///    設成 Optional，舊快取讀進來這欄就是 nil，照樣能用。改存檔格式時都要想到這件事。
+    var sourceUpdatedAt: Date?
+
+    /// 畫面上顯示的「資料時間」：有來源時間就用它，沒有就用查到的時間。
+    var displayDate: Date {
+        sourceUpdatedAt ?? fetchedAt
+    }
 
     func rate(for code: String) -> Double? {
         code == "USD" ? 1 : perUSD[code]
@@ -45,6 +56,20 @@ struct Currency: Identifiable, Hashable {
     ///    不用像舊版自己寫死 "日幣(JPY)"。
     var name: String {
         Locale.current.localizedString(forCurrencyCode: code) ?? code
+    }
+
+    /// 第一次打開時「換成」哪個幣別：手機地區的幣別（台灣 → TWD、美國 → USD），不在清單裡就用美金。
+    ///
+    /// 📘 Locale.current.currency 是系統設定裡「地區」對應的幣別，跟語言無關。
+    ///    @AppStorage 只有在還沒存過值時才用這個預設值，使用者選過就會記住他選的。
+    static var defaultTo: String {
+        let local = Locale.current.currency?.identifier ?? "USD"
+        return all.contains { $0.code == local } ? local : "USD"
+    }
+
+    /// 第一次打開時「從」哪個幣別換：日圓（台灣人最常去），本地就是日圓的話改成美金。
+    static var defaultFrom: String {
+        defaultTo == "JPY" ? "USD" : "JPY"
     }
 
     /// 旅遊常用的幣別，台幣、美金、日圓放前面。
