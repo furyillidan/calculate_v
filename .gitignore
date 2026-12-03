@@ -1,0 +1,8 @@
+# Xcode 個人設定與編譯產物
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+
+# macOS
+.DS_Store

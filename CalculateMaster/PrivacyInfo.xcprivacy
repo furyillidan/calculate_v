@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  📘 教學：Privacy Manifest（隱私權清單），2024 年 5 月起上架必備。
+
+  它回答 Apple 三個問題：
+    1. NSPrivacyTracking：有沒有追蹤使用者（跨 App、跨網站拿來投放廣告）？→ 沒有。
+    2. NSPrivacyCollectedDataTypes：有沒有收集使用者資料傳出手機？→ 沒有。
+       （抓匯率只是匿名 GET，沒有帶任何使用者資料。）
+    3. NSPrivacyAccessedAPITypes：有沒有用到「需要說明理由的 API」？
+       → 有：@AppStorage 就是 UserDefaults，用來記住使用者選的幣別。
+         理由代碼 CA92.1 ＝「只在自己的 App 裡讀寫自己的設定」。
+
+  舊版用的 GoogleMobileAds 7.21 沒有這份清單，所以帶著它上傳會被 App Store Connect 擋下來。
+  以後如果加了廣告或分析套件，它們自己的 SDK 會附上清單，這份也要跟著更新。
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>
