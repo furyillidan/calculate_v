@@ -49,7 +49,7 @@
          </BuildableReference>
       </BuildableProductRunnable>
       <StoreKitConfigurationFileReference
-         identifier = "../CalculateMaster.storekit">
+         identifier = "../../CalculateMaster.storekit">
       </StoreKitConfigurationFileReference>
    </LaunchAction>
    <ProfileAction
