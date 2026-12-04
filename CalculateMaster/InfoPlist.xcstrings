@@ -1,25 +1,48 @@
 {
-  "sourceLanguage": "zh-Hant",
-  "strings": {
-    "CFBundleDisplayName": {
-      "shouldTranslate": false
+  "sourceLanguage" : "zh-Hant",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "calculate master"
+          }
+        }
+      },
+      "shouldTranslate" : false
     },
-    "NSCameraUsageDescription": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Take a photo of a price tag to read the price and size. Photos are processed on your device and never uploaded."
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "CalculateMaster"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription" : {
+      "comment" : "Privacy - Camera Usage Description",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take a photo of a price tag to read the price and size. Photos are processed on your device and never uploaded."
           }
         },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拍下價格標籤，讀出上面的價格和份量。照片只在手機上處理，不會上傳。"
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍下價格標籤，讀出上面的價格和份量。照片只在手機上處理，不會上傳。"
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }
