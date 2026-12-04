@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyLists-1.0.dtd">
+<!--
+  📘 教學：大部分 Info.plist 設定寫在 Build Settings 的 INFOPLIST_KEY_…（Xcode 會自動產生 Info.plist）。
+     但「啟動畫面的背景色」沒有對應的 Build Setting，所以另外放一個小檔案，Xcode 會把兩邊合併。
+     這個檔案刻意放在 CalculateMaster 資料夾外面：資料夾裡的檔案都會被當成 App 資源複製進去，
+     Info.plist 被複製兩次會編譯失敗。
+
+  UILaunchScreen ▸ UIColorName：啟動時先顯示 Assets 裡的 AppBackground 顏色（淺色米白、深色深咖啡），
+  跟 App 畫面的底色一樣，打開時就不會先閃一下純白或純黑。
+  ≈ UIKit 時代在 LaunchScreen.storyboard 把 View 的背景色設成同一個顏色。
+-->
+<plist version="1.0">
+<dict>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>AppBackground</string>
+	</dict>
+</dict>
+</plist>
